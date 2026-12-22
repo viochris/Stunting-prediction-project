@@ -20,12 +20,12 @@ st.set_page_config(
     layout="centered"
 )
 
-# 'load_model' is called at the top level so resources are cached/loaded
-# when the script runs, ensuring fast performance for the user.
-gender_enc, stunting_enc, scaler, best_model = load_model()
-
 st.header("🧒 Stunting Prediction App")
 st.write("Enter the child's details below to predict the likelihood of stunting.")
+
+# 'load_model' is called after the header renders so the UI appears immediately
+# while cached resources are loaded for fast subsequent predictions.
+gender_enc, stunting_enc, scaler, best_model = load_model()
 
 
 # ==============================================================================
