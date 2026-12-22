@@ -52,6 +52,7 @@ with st.form("prediction_form"):
     tinggi_badan = st.number_input(
         "📏 Height (cm)",
         min_value=0.0,
+        max_value=97.6,
         value=91.6,
         step=0.1
     )
@@ -59,6 +60,7 @@ with st.form("prediction_form"):
     berat_badan = st.number_input(
         "⚖️ Weight (kg)",
         min_value=0.0,
+        max_value=17.2,
         value=13.3,
         step=0.1
     )
@@ -83,8 +85,9 @@ if submitted and gender is not None:
 
     # Displaying the final classification result clearly with a success banner.
     # Note: 'conf[0]' extracts the number from the array.
-    # Note: ':.2%' formats the number into a percentage (e.g., 0.98 becomes 98.00%).
-    st.success(f"**Prediction:** {result} with Confidence {conf[0]:.2%}")
-else:
+    # Note: ':.2%' formats the number into a percentage (e.g., 0.98 becomes 98.00%).      
+    box = {"Stunted": st.warning, "Severely Stunted": st.error}.get(result, st.success)
+    box(f"**Prediction:** {result} with Confidence {conf[0]:.2%}")
+elif submitted:
     # Error Handling: Prompting the user if the form is submitted incomplete (e.g., missed gender).
     st.warning("⚠️ Oops! Looks like some fields are missing. Please fill in all inputs first.")
