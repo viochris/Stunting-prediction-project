@@ -4,10 +4,14 @@
 # --- Third-Party Utility Libraries ---
 import joblib
 
+# --- Web Dashboard Framework ---
+import streamlit as st
+
 
 # ==============================================================================
 # 1. MODEL ARTIFACT LOADING
 # ==============================================================================
+@st.cache_resource(show_spinner=False)
 def load_model():
     """
     Loads serialized model artifacts from the disk into memory.
