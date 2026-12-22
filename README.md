@@ -7,6 +7,7 @@
 ![Streamlit](https://img.shields.io/badge/App-Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-Educational%20Demo-purple?style=flat)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white)](https://stunting-prediction-project.streamlit.app/)
 
 ## 📌 Overview
 
